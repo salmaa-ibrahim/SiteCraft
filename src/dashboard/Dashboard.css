@@ -1,0 +1,47 @@
+/* Shared dashboard primitives: headings, stat cards, tables, forms */
+.dash-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
+.dash-head h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 0; }
+.stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 160px), 1fr)); gap: 1rem; margin-bottom: 1.5rem; }
+.stat { padding: 1.25rem; }
+.stat strong { display: block; font-family: var(--font-display); font-size: 2.2rem; line-height: 1.1; }
+.stat span { color: var(--text-secondary); font-size: 0.9rem; }
+.panel-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1rem; }
+.panel { padding: 1.25rem; }
+.panel h2 { font-size: 1.15rem; }
+.panel li { padding: 0.5rem 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+.panel li small { display: block; color: var(--text-secondary); }
+.empty { color: var(--text-secondary); font-style: italic; }
+.badge { display: inline-block; padding: 0.15rem 0.7rem; border-radius: 999px; background: color-mix(in srgb, var(--accent) 14%, transparent); color: var(--accent); font-size: 0.78rem; font-weight: 700; }
+
+.table-wrap { overflow: hidden; }
+.table { width: 100%; border-collapse: collapse; font-size: 0.92rem; }
+.table th, .table td { padding: 0.8rem 1rem; text-align: left; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.table th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-secondary); }
+.row-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.small-btn { min-height: 40px; padding: 0.4rem 0.9rem; border-radius: 10px; border: 1px solid var(--border); background: var(--bg-primary); color: var(--text-primary); font: 600 0.85rem var(--font-body); cursor: pointer; }
+.small-btn:hover { border-color: var(--accent); }
+.small-btn.danger:hover { border-color: var(--accent-2); color: var(--accent-2); }
+
+/* On small screens each table row becomes a card (no horizontal scroll) */
+@media (max-width: 760px) {
+  .table thead { display: none; }
+  .table, .table tbody, .table tr, .table td { display: block; width: 100%; }
+  .table tr { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+  .table td { display: flex; justify-content: space-between; gap: 1rem; padding: 0.35rem 0; border: 0; text-align: right; word-break: break-word; }
+  .table td::before { content: attr(data-label); color: var(--text-secondary); font-weight: 600; text-align: left; flex-shrink: 0; }
+}
+
+.form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: clamp(1rem, 3vw, 1.75rem); }
+.form-grid label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.88rem; min-width: 0; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-grid label.check { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; }
+.form-grid input:not([type='checkbox']), .form-grid select, .form-grid textarea { width: 100%; min-height: 46px; padding: 0.65rem 0.9rem; border: 1px solid var(--border); border-radius: 10px; background: var(--bg-primary); color: var(--text-primary); font: inherit; }
+.form-grid input[type='checkbox'] { width: 20px; height: 20px; accent-color: var(--accent); }
+.form-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.saved-note { color: var(--accent); align-self: center; }
+@media (max-width: 600px) { .form-grid { grid-template-columns: 1fr; } }
+
+.media-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 160px), 1fr)); gap: 1rem; }
+.media-item { padding: 0.75rem; display: grid; gap: 0.5rem; }
+.media-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
+.media-item span { font-size: 0.8rem; color: var(--text-secondary); overflow-wrap: anywhere; }

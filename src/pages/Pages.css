@@ -1,0 +1,9 @@
+.service-details { display: grid; gap: 1.5rem; padding-bottom: clamp(2rem, 5vw, 4rem); }
+.service-detail { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: clamp(1.25rem, 3vw, 2.5rem); padding: clamp(1.25rem, 4vw, 2.5rem); }
+.service-detail ul li { padding: 0.35rem 0; color: var(--text-secondary); }
+.service-detail ul li::before { content: '→ '; color: var(--accent); }
+@media (max-width: 900px) { .service-detail { grid-template-columns: 1fr; } }
+.work-page .section { padding-top: 0; }
+.not-found { min-height: 80vh; display: grid; place-content: center; text-align: center; gap: 0.5rem; padding: 6rem 1.5rem 3rem; }
+.not-found .big { font-family: var(--font-display); font-size: clamp(5rem, 20vw, 10rem); color: var(--accent); line-height: 1; }
+.not-found .btn { justify-self: center; margin-top: 1rem; }

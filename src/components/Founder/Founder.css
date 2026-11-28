@@ -1,0 +1,60 @@
+/* About page – Meet the founder. Two columns on desktop, stacked on tablet/mobile. */
+main > section.section.founder:nth-of-type(n) { background: var(--bg-primary); }
+
+.founder__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(2.5rem, 7vw, 6rem);
+}
+
+.founder__portrait { position: relative; width: 100%; max-width: 440px; justify-self: center; }
+/* subtle red accent offset behind the photo */
+.founder__portrait::before {
+  content: '';
+  position: absolute;
+  inset: 5% -5% -5% 5%;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+}
+.founder__portrait > img,
+.founder__placeholder {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: 28px;
+}
+.founder__placeholder {
+  display: grid;
+  place-items: end center;
+  overflow: hidden;
+  background: linear-gradient(160deg, var(--bg-secondary), var(--bg-alt));
+  border: 1px solid var(--border);
+}
+.founder__placeholder svg { width: 58%; height: auto; fill: color-mix(in srgb, var(--text-primary) 14%, transparent); }
+
+.founder__title {
+  max-width: 14em;
+  margin-bottom: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(1.9rem, 4.6vw, 3rem);
+  text-wrap: balance;
+}
+.founder__name { margin: 0; color: var(--text-primary); font-size: clamp(1.2rem, 2.6vw, 1.45rem); font-weight: 700; }
+.founder__role { margin: 0.15rem 0 0; color: var(--accent); font-size: 0.95rem; font-weight: 600; }
+.founder__rule { display: block; width: 48px; height: 3px; margin: 1.5rem 0; background: var(--accent); }
+.founder__text { max-width: 34rem; }
+.founder__text p { color: var(--text-secondary); font-size: clamp(1rem, 2vw, 1.1rem); line-height: 1.75; }
+.founder__text p:first-child { color: var(--text-primary); font-weight: 600; }
+.founder__text p:last-child { margin-bottom: 0; }
+
+@media (max-width: 860px) {
+  .founder__inner { grid-template-columns: 1fr; gap: 2.5rem; }
+  .founder__portrait { max-width: 360px; justify-self: start; }
+  .founder__portrait::before { inset: 4% -3% -4% 4%; }
+}
+@media (max-width: 480px) {
+  .founder__portrait { max-width: none; width: calc(100% - 0.75rem); }
+  .founder__portrait > img,
+  .founder__placeholder { aspect-ratio: 5 / 6; }
+}

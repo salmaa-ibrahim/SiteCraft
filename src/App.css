@@ -1,0 +1,2 @@
+.page-hero { padding-top: clamp(7rem, 14vw, 10rem); padding-bottom: clamp(2rem, 5vw, 3rem); }
+.page-hero p { max-width: 60ch; font-size: clamp(1rem, 2vw, 1.2rem); }

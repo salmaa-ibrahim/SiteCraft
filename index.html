@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" />
+    <meta name="theme-color" content="#f1ecec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#150e10" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/png" href="/sitecraft-logo.png" />
+    <title>SiteCraft | Web Design & Development Studio</title>
+    <meta name="description" content="SiteCraft is an Egyptian web design and development studio building modern, responsive websites for businesses and brands." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SiteCraft" />
+    <meta property="og:title" content="SiteCraft | Web Design & Development Studio" />
+    <meta property="og:description" content="We craft websites that make businesses stand out." />
+    <meta property="og:image" content="/og-image.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Apply saved theme before first paint to avoid a flash
+      try {
+        var t = localStorage.getItem('sitecraft-theme') || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.dataset.theme = t;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

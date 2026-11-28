@@ -1,0 +1,82 @@
+.account-page {
+  min-height: 100vh;
+  padding: 8rem 0 5rem;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(circle at 15% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 32%),
+    radial-gradient(circle at 85% 80%, color-mix(in srgb, var(--accent-2) 9%, transparent), transparent 28%),
+    var(--bg-primary);
+}
+.account-shell { display: grid; place-items: center; }
+.account-card {
+  width: min(100%, 520px);
+  padding: clamp(1.5rem, 5vw, 3rem);
+  box-shadow: var(--shadow);
+}
+.account-card .logo { margin-bottom: 1rem; }
+.account-icon {
+  width: 58px;
+  height: 58px;
+  margin: 1.25rem 0 1rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 10%, var(--bg-secondary));
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--border));
+}
+.account-eyebrow {
+  display: inline-block;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.account-card h1 { margin-top: 0.35rem; }
+.account-card > p { max-width: 50ch; }
+.account-form { display: grid; gap: 1rem; margin-top: 1.5rem; }
+.account-form label { display: grid; gap: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+.account-form input {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+}
+.account-form input:focus { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+.customer-note {
+  margin-top: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 6%, var(--bg-secondary));
+  border: 1px solid var(--border);
+}
+.customer-note h2 { font-size: 1.2rem; margin-bottom: 0.35rem; }
+.account-logout {
+  margin-top: 1.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font: inherit;
+}
+.account-logout:hover { color: var(--accent); }
+.account-admin-hint {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.9rem;
+}
+.account-admin-hint button { border: 0; background: none; color: var(--accent); cursor: pointer; font: inherit; font-weight: 700; }
+@media (max-width: 600px) {
+  .account-page { padding: 6.5rem 0 2rem; }
+  .account-card { padding: 1.25rem; }
+  .account-admin-hint { flex-direction: column; }
+}

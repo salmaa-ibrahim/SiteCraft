@@ -1,0 +1,6 @@
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+.why-list { display: grid; gap: 0.75rem; }
+.why-list li { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1.4rem; font-weight: 600; transition: transform 0.25s, border-color 0.25s; }
+.why-list li:hover { transform: translateX(6px); border-color: var(--accent); }
+.why-list li span { font-family: var(--font-display); color: var(--accent); }
+@media (max-width: 900px) { .why-grid { grid-template-columns: 1fr; } }

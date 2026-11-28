@@ -1,0 +1,6 @@
+.testimonial { margin: 0; padding: 1.75rem; height: 100%; }
+.testimonial blockquote { margin: 0 0 1.25rem; font-family: var(--font-display); font-size: 1.15rem; }
+.testimonial figcaption { display: flex; align-items: center; gap: 0.75rem; }
+.testimonial img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; }
+.testimonial figcaption div { display: grid; }
+.testimonial span { color: var(--text-secondary); font-size: 0.85rem; }
