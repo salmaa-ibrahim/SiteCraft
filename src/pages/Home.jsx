@@ -6,6 +6,7 @@ import WhyWebsite from '../components/WhyWebsite/WhyWebsite.jsx'
 import Portfolio from '../components/Portfolio/Portfolio.jsx'
 import WhyUs from '../components/WhyUs/WhyUs.jsx'
 import Tech from '../components/Tech/Tech.jsx'
+import Founder from '../components/Founder/Founder.jsx'
 import Testimonials from '../components/Testimonials/Testimonials.jsx'
 import CTA from '../components/CTA/CTA.jsx'
 
@@ -19,6 +20,7 @@ export default function Home() {
       {/* <WhyWebsite /> */}
       <Portfolio homeOnly />
       <WhyUs />
+      <Founder />
       <Tech />
       <Testimonials />
       <CTA />

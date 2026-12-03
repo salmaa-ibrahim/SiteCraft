@@ -2,7 +2,7 @@ import './Founder.css'
 
 // To show the real photo: put the file in /public/images/founder/ and set the path here,
 // for example: const PORTRAIT = '/images/founder/salma.jpg'. Leave empty to keep the placeholder.
-const PORTRAIT = ''
+const PORTRAIT = '/images/founder/PORTRAIT.jpg'
 
 export default function Founder() {
   return (
@@ -36,6 +36,7 @@ export default function Founder() {
             </p>
             <p>At Sitecraft, I handle every project with care, from the first design idea to the final website.</p>
           </div>
+          <a href="https://salma-ibrahim-portfolio.vercel.app/" className="founder__portfolio-link">View my portfolio</a>
         </div>
       </div>
     </section>

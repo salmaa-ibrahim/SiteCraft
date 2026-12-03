@@ -48,6 +48,18 @@ main > section.section.founder:nth-of-type(n) { background: var(--bg-primary); }
 .founder__text p:first-child { color: var(--text-primary); font-weight: 600; }
 .founder__text p:last-child { margin-bottom: 0; }
 
+.founder__portfolio-link {
+  display: inline-block;
+  margin-top: 1.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 15px;
+  background: rgb(223, 218, 218);
+  color: var(--accent);
+  font-size: clamp(0.9rem, 2vw, 1rem);
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.2s ease-in-out;}
+
 @media (max-width: 860px) {
   .founder__inner { grid-template-columns: 1fr; gap: 2.5rem; }
   .founder__portrait { max-width: 360px; justify-self: start; }
