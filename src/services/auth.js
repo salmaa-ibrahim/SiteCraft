@@ -1,39 +1,30 @@
-// Frontend-only demo authentication.
-// IMPORTANT: This is not secure production authentication. Replace with Supabase,
-// Firebase, or a backend before using real customer/admin data.
-const KEY = 'sitecraft-auth-session'
 
-const ADMIN_EMAIL = 'semsemaa127@gmail.com'
-const ADMIN_PASSWORD = '123456789'
+const KEY = 'sitecraft-auth-session'
+const TOKEN_KEY = 'sitecraft-admin-token'
+const API_URL = import.meta.env.VITE_API_URL || ''
 
 export async function login(email, password) {
-  await new Promise((r) => setTimeout(r, 350))
+  const response = await fetch(`${API_URL}/api/auth/login`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ email, password }),
+  })
 
-  const normalizedEmail = email.trim().toLowerCase()
+  const data = await response.json().catch(() => ({}))
 
-  if (!normalizedEmail.includes('@')) {
-    throw new Error('Please enter a valid email address.')
+  if (!response.ok) {
+    throw new Error(data.error || 'Incorrect admin email or password.')
   }
 
-  // Admin credentials are intentionally fixed for this frontend/demo version.
-  if (normalizedEmail === ADMIN_EMAIL && password === ADMIN_PASSWORD) {
-    const session = { email: ADMIN_EMAIL, name: 'Salma', role: 'admin' }
-    sessionStorage.setItem(KEY, JSON.stringify(session))
-    return session
-  }
+  sessionStorage.setItem(KEY, JSON.stringify(data.session))
+  sessionStorage.setItem(TOKEN_KEY, data.token)
 
-  // Customers can use the account area with a local demo session.
-  if (password.length >= 6) {
-    const session = { email: normalizedEmail, name: normalizedEmail.split('@')[0], role: 'customer' }
-    sessionStorage.setItem(KEY, JSON.stringify(session))
-    return session
-  }
-
-  throw new Error('Incorrect email or password. Customer passwords must be at least 6 characters.')
+  return data.session
 }
 
 export function logout() {
   sessionStorage.removeItem(KEY)
+  sessionStorage.removeItem(TOKEN_KEY)
 }
 
 export function getSession() {
@@ -45,5 +36,5 @@ export function getSession() {
 }
 
 export function isAdminSession() {
-  return getSession()?.role === 'admin'
+  return getSession()?.role === 'admin' && !!sessionStorage.getItem(TOKEN_KEY)
 }
