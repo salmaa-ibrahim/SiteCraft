@@ -4,7 +4,7 @@ main > section.section.founder:nth-of-type(n) { background: var(--bg-primary); }
 
 
 .founder{
-  padding: 15px;
+  padding: 20px;
 }
 .founder__inner {
   display: grid;
