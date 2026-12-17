@@ -6,6 +6,8 @@ const PORTRAIT = '/images/founder/PORTRAIT.jpg'
 
 export default function Founder() {
   return (
+    <>
+              <span className="eyebrow">Meet the founder</span>
     <section className="section founder" aria-labelledby="founder-title">
       <div className="container founder__inner">
         <div className="founder__portrait">
@@ -22,7 +24,6 @@ export default function Founder() {
         </div>
 
         <div className="founder__content">
-          <span className="eyebrow">Meet the founder</span>
           <h2 id="founder-title" className="founder__title">Meet the person behind Sitecraft.</h2>
           <p className="founder__name">Salma Ibrahim</p>
           <p className="founder__role">Founder, Web Designer &amp; Developer</p>
@@ -40,5 +41,6 @@ export default function Founder() {
         </div>
       </div>
     </section>
+    </>
   )
 }
