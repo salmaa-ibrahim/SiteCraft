@@ -1,6 +1,11 @@
 /* About page – Meet the founder. Two columns on desktop, stacked on tablet/mobile. */
 main > section.section.founder:nth-of-type(n) { background: var(--bg-primary); }
 
+
+
+.founder{
+  padding: 15px;
+}
 .founder__inner {
   display: grid;
   grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
