@@ -7,7 +7,7 @@ const PORTRAIT = '/images/founder/PORTRAIT.jpg'
 export default function Founder() {
   return (
     <>
-              <span className="eyebrow">Meet the founder</span>
+              <span className="eyebrow founder">Meet the founder</span>
     <section className="section founder" aria-labelledby="founder-title">
       <div className="container founder__inner">
         <div className="founder__portrait">
