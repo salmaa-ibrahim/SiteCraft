@@ -2,13 +2,14 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import SectionTitle from '../SectionTitle/SectionTitle.jsx'
 import ProjectCard from '../ProjectCard/ProjectCard.jsx'
 import Reveal from '../Reveal/Reveal.jsx'
-import { projects } from '../../data/projects.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import Button from '../Button/Button.jsx'
 import './Portfolio.css'
 
 // Horizontal showcase: native scroll (touch swipe, trackpad, keyboard) with scroll-snap.
 // The next card always peeks in; the edge fades only while there is more to scroll to.
 export default function Portfolio({ homeOnly = false }) {
+  const { projects } = useSiteData()
   const list = homeOnly ? projects.filter((project) => project.showOnHomepage) : projects
   const trackRef = useRef(null)
   const [edge, setEdge] = useState({ start: true, end: true })

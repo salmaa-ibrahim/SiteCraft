@@ -3,10 +3,11 @@ import SectionTitle from '../components/SectionTitle/SectionTitle.jsx'
 import Button from '../components/Button/Button.jsx'
 import Reveal from '../components/Reveal/Reveal.jsx'
 import CTA from '../components/CTA/CTA.jsx'
-import { services } from '../data/services.js'
+import { useSiteData } from '../context/SiteDataContext.jsx'
 import './Pages.css'
 
 export default function Services() {
+  const { services } = useSiteData()
   return (
     <>
       <Seo title="Services" description="Business websites, e-commerce, landing pages and portfolio websites from SiteCraft." />

@@ -1,10 +1,11 @@
 import SectionTitle from '../SectionTitle/SectionTitle.jsx'
 import TestimonialCard from '../TestimonialCard/TestimonialCard.jsx'
-import { testimonials } from '../../data/testimonials.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import './Testimonials.css'
 
 // Hidden until real, published testimonials exist.
 export default function Testimonials() {
+  const { testimonials } = useSiteData()
   const published = testimonials.filter((t) => t.published)
   if (published.length === 0) return null
   return (

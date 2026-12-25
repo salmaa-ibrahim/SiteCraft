@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Logo from '../Logo/Logo.jsx'
-import { siteContent } from '../../data/siteContent.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import './Footer.css'
 
 const links = [['Home', '/'], ['Services', '/services'], ['Work', '/work'], ['About', '/about'], ['Contact', '/contact']]
@@ -12,7 +12,8 @@ const services = [
 ]
 
 export default function Footer() {
-  const { instagram, whatsapp, linkedin, email } = siteContent.footer
+  const { content } = useSiteData()
+  const { instagram, whatsapp, linkedin, email } = { ...{instagram:'https://instagram.com/sitecraft.eg',whatsapp:'',linkedin:'',email:''}, ...(content.footer||{}) }
   const social = [['Instagram', instagram], ['WhatsApp', whatsapp], ['LinkedIn', linkedin]].filter(([, url]) => url)
 
   return (

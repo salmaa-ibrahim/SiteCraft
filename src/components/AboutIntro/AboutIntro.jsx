@@ -1,10 +1,13 @@
 import './AboutIntro.css'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 
 // First section of the About page: big red heading,
 // a faint grid and the workspace image as the section background.
 // Uses <header> (not <section>) so the section-shade rhythm in index.css
 // keeps working for the sections that follow it.
 export default function AboutIntro() {
+  const { content } = useSiteData()
+  const about = content.about || {}
   return (
     <header className="about-intro">
       {/* <div className="about-intro__grid-bg" aria-hidden="true" /> */}
@@ -16,12 +19,10 @@ export default function AboutIntro() {
             <span>About</span>
             <span>Sitecraft</span>
           </h1>
-          <h2 className="about-intro__lead">We turn ideas into websites that work.</h2>
+          <h2 className="about-intro__lead">{about.title || 'We turn ideas into websites that work.'}</h2>
           <span className="about-intro__rule" aria-hidden="true" />
           <p className="about-intro__desc">
-            Sitecraft is a web design and development studio that helps businesses build their
-            online presence. We create modern, user-friendly websites that bring ideas to life
-            and help businesses grow.
+{about.description || 'Sitecraft is a web design and development studio that helps businesses build their online presence. We create modern, user-friendly websites that bring ideas to life and help businesses grow.'}
           </p>
         </div>
 

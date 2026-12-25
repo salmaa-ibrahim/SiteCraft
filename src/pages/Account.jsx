@@ -48,7 +48,7 @@ export default function Account() {
             ) : (
               <div className="customer-note">
                 <h2>Your SiteCraft account</h2>
-                <p>Your customer account area is ready for future orders, project updates and saved details.</p>
+                <p>Customer accounts will be available in a future update.</p>
               </div>
             )}
             <button className="account-logout" onClick={handleLogout}>Sign out</button>
@@ -66,7 +66,7 @@ export default function Account() {
           <div className="account-icon"><Icon name="user" size={28} /></div>
           <span className="account-eyebrow">SiteCraft Account</span>
           <h1>Sign in to SiteCraft.</h1>
-          <p>Clients can use this area for their account. SiteCraft administrators can use the same entry point to access the admin dashboard.</p>
+          <p>The customer portal is not enabled yet. SiteCraft administrators can sign in here to access the dashboard.</p>
 
           <form className="account-form" onSubmit={submit}>
             <label>

@@ -1,40 +1,23 @@
+import { api } from './api.js'
 
-const KEY = 'sitecraft-auth-session'
-const TOKEN_KEY = 'sitecraft-admin-token'
-const API_URL = import.meta.env.VITE_API_URL || ''
-
-export async function login(email, password) {
-  const response = await fetch(`${API_URL}/api/auth/login`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ email, password }),
-  })
-
-  const data = await response.json().catch(() => ({}))
-
-  if (!response.ok) {
-    throw new Error(data.error || 'Incorrect admin email or password.')
-  }
-
-  sessionStorage.setItem(KEY, JSON.stringify(data.session))
-  sessionStorage.setItem(TOKEN_KEY, data.token)
-
-  return data.session
+let currentSession = null
+export async function login(email,password) {
+  const result=await api.post('auth/login',{email,password})
+  currentSession=result.user
+  return currentSession
 }
-
-export function logout() {
-  sessionStorage.removeItem(KEY)
-  sessionStorage.removeItem(TOKEN_KEY)
+export async function logout() {
+  try { await api.post('auth/logout',{}) } finally { currentSession=null }
 }
-
-export function getSession() {
+export function getSession() { return currentSession }
+export async function restoreSession() {
   try {
-    return JSON.parse(sessionStorage.getItem(KEY))
+    const result=await api.get('auth/session')
+    currentSession=result.user
+    return currentSession
   } catch {
+    currentSession=null
     return null
   }
 }
-
-export function isAdminSession() {
-  return getSession()?.role === 'admin' && !!sessionStorage.getItem(TOKEN_KEY)
-}
+export function isAdminSession() { return currentSession?.role==='admin' }

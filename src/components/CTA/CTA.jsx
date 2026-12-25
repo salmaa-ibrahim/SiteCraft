@@ -1,9 +1,10 @@
 import Button from '../Button/Button.jsx'
-import { siteContent } from '../../data/siteContent.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import './CTA.css'
 
 export default function CTA() {
-  const { title, description, button } = siteContent.cta
+  const { content } = useSiteData()
+  const { title, description, button } = {title:'Let’s build your website.',description:'Have an idea? Let’s turn it into something real.',button:'Start Your Project →',...(content.cta||{})}
   return (
     <section className="section">
       <div className="container">

@@ -1,138 +1,82 @@
-
 import { createContext, useContext, useEffect, useState } from 'react'
-import { projects as seedProjects } from '../data/projects.js'
-import { testimonials as seedTestimonials } from '../data/testimonials.js'
-import { siteContent } from '../data/siteContent.js'
-import { services } from '../data/services.js'
-import { createLead, deleteLead, getLeads, updateLead } from '../services/api.js'
+import { api } from '../services/api.js'
 
-// Projects, clients and other dashboard data are still local demo state.
-// Leads are connected to the real API/database.
 const DashboardContext = createContext(null)
 
-function useCollection(initial) {
-  const [items, setItems] = useState(initial)
-
-  const save = (item) => setItems((list) => item.id
-    ? list.map((i) => (i.id === item.id ? item : i))
-    : [...list, { ...item, id: Date.now() }])
-
-  const remove = (id) => setItems((list) => list.filter((i) => i.id !== id))
-
-  return { items, save, remove }
-}
-
-function useLeadsCollection() {
-  const [items, setItems] = useState([])
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    let active = true
-
-    getLeads()
-      .then((leads) => {
-        if (active) setItems(leads)
-      })
-      .catch((error) => {
-        console.error('Could not load leads:', error)
-      })
-      .finally(() => {
-        if (active) setLoading(false)
-      })
-
-    return () => { active = false }
-  }, [])
-
-  const save = async (item) => {
-    if (item.id) {
-      const updated = await updateLead(item)
-      setItems((list) => list.map((i) => (i.id === updated.id ? updated : i)))
-      return
-    }
-
-    const created = await createLead(item)
-    setItems((list) => [created, ...list])
+function useCollection(resource) {
+  const [items,setItems]=useState([])
+  const [loading,setLoading]=useState(true)
+  const [error,setError]=useState('')
+  async function reload() {
+    setLoading(true); setError('')
+    try { const result=await api.get(`admin/${resource}`); setItems(result.items||[]) }
+    catch(e) { setError(e.message); throw e }
+    finally { setLoading(false) }
   }
-
-  const remove = async (id) => {
-    await deleteLead(id)
-    setItems((list) => list.filter((i) => i.id !== id))
+  useEffect(()=>{ reload().catch(()=>{}) },[resource])
+  async function save(item) {
+    const result=item.id
+      ? await api.patch(`admin/${resource}/${item.id}`,item)
+      : await api.post(`admin/${resource}`,item)
+    const saved=result.item
+    setItems(list=>item.id?list.map(x=>String(x.id)===String(saved.id)?saved:x):[saved,...list])
+    window.dispatchEvent(new Event('sitecraft:content-updated'))
+    return saved
   }
-
-  return { items, save, remove, loading }
+  async function remove(id) {
+    await api.delete(`admin/${resource}/${id}`)
+    setItems(list=>list.filter(x=>String(x.id)!==String(id)))
+    window.dispatchEvent(new Event('sitecraft:content-updated'))
+  }
+  return {items,loading,error,reload,save,remove}
 }
 
-export function DashboardProvider({ children }) {
-  const projects = useCollection(
-    seedProjects.map((p) => ({
-      ...p,
-      client: '',
-      status: 'Live',
-      order: p.id,
-      githubUrl: '',
-    }))
-  )
+export function DashboardProvider({children}) {
+  const projects=useCollection('projects')
+  const services=useCollection('services')
+  const leads=useCollection('leads')
+  const clients=useCollection('clients')
+  const testimonials=useCollection('testimonials')
+  const features=useCollection('features')
+  const [media,setMedia]=useState([])
+  const [mediaLoading,setMediaLoading]=useState(true)
+  const [content,setContent]=useState({hero:{},about:{},services:{},cta:{},footer:{}})
+  const [settings,setSettings]=useState({general:{},social:{},contact:{},seo:{}})
+  const [saving,setSaving]=useState(false)
+  const [contentError,setContentError]=useState('')
 
-  const leads = useLeadsCollection()
-  const clients = useCollection([])
-  const testimonials = useCollection(seedTestimonials)
-  const [media, setMedia] = useState([])
-
-  const [content, setContent] = useState({
-    hero: siteContent.hero,
-    about: siteContent.about,
-    cta: siteContent.cta,
-    footer: siteContent.footer,
-    services: Object.fromEntries(
-      services.flatMap((s, i) => [
-        [`title${i}`, s.title],
-        [`desc${i}`, s.description],
-      ])
-    ),
-  })
-
-  const [settings, setSettings] = useState({
-    general: {
-      siteName: 'SiteCraft',
-      logo: '',
-      favicon: '',
-      description: '',
-    },
-    social: {
-      instagram: siteContent.footer.instagram,
-      whatsapp: '',
-      linkedin: '',
-    },
-    contact: {
-      email: '',
-      phone: '',
-      hours: '',
-    },
-    seo: {
-      metaTitle: '',
-      metaDescription: '',
-      shareImage: '',
-    },
-  })
-
-  return (
-    <DashboardContext.Provider
-      value={{
-        projects,
-        leads,
-        clients,
-        testimonials,
-        media,
-        setMedia,
-        content,
-        setContent,
-        settings,
-        setSettings,
-      }}
-    >
-      {children}
-    </DashboardContext.Provider>
-  )
+  async function reloadMedia() {
+    setMediaLoading(true)
+    try { const r=await api.get('admin/media'); setMedia(r.items||[]) }
+    finally { setMediaLoading(false) }
+  }
+  async function reloadSettings() {
+    const r=await api.get('settings')
+    const all=r.settings||{}
+    setContent({hero:all.hero||{},about:all.about||{},services:all.services||{},cta:all.cta||{},footer:all.footer||{}})
+    setSettings({general:all.general||{},social:all.social||{},contact:all.contact||{},seo:all.seo||{}})
+  }
+  useEffect(()=>{reloadMedia().catch(()=>{});reloadSettings().catch(e=>setContentError(e.message))},[])
+  async function saveContent(next) {
+    setSaving(true);setContentError('')
+    try { await api.put('settings',next); setContent(next); window.dispatchEvent(new Event('sitecraft:content-updated')) }
+    catch(e) { setContentError(e.message); throw e }
+    finally { setSaving(false) }
+  }
+  async function saveSettings(next) {
+    setSaving(true);setContentError('')
+    try { await api.put('settings',next); setSettings(next); window.dispatchEvent(new Event('sitecraft:content-updated')) }
+    catch(e) { setContentError(e.message); throw e }
+    finally { setSaving(false) }
+  }
+  const mediaCollection={
+    items:media,loading:mediaLoading,
+    async save(item){const r=await api.post('admin/media',item);setMedia(x=>[r.item,...x]);window.dispatchEvent(new Event('sitecraft:content-updated'));return r.item},
+    async remove(id){await api.delete(`admin/media/${id}`);setMedia(x=>x.filter(m=>String(m.id)!==String(id)));window.dispatchEvent(new Event('sitecraft:content-updated'))},
+    async reload(){await reloadMedia()}
+  }
+  return <DashboardContext.Provider value={{projects,services,leads,clients,testimonials,features,media,mediaCollection,mediaLoading,reloadMedia,content,setContent:saveContent,settings,setSettings:saveSettings,saving,contentError}}>
+    {children}
+  </DashboardContext.Provider>
 }
-
-export const useDashboard = () => useContext(DashboardContext)
+export const useDashboard=()=>useContext(DashboardContext)

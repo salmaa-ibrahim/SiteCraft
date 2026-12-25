@@ -6,8 +6,8 @@ import useTheme from '../hooks/useTheme.js'
 import './DashboardLayout.css'
 
 const nav = [
-  ['', 'Overview'], ['projects', 'Projects'], ['leads', 'Leads'], ['clients', 'Clients'],
-  ['testimonials', 'Testimonials'], ['content', 'Content'], ['media', 'Media'], ['settings', 'Settings'],
+  ['', 'Overview'], ['projects', 'Projects'], ['services', 'Services'], ['leads', 'Leads'], ['clients', 'Clients'],
+  ['testimonials', 'Testimonials'], ['features', 'Why SiteCraft'], ['content', 'Content'], ['media', 'Media'], ['settings', 'Settings'],
 ]
 
 export default function DashboardLayout({ session, onLogout }) {

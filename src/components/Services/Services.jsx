@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import './Services.css'
-import { showcaseServices as items } from '../../data/servicesShowcase.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import ServicesBackdrop from './ServicesBackdrop.jsx'
 import ServiceInfo from './ServiceInfo.jsx'
 import ServiceCards from './ServiceCards.jsx'
@@ -8,10 +8,11 @@ import ServiceNav from './ServiceNav.jsx'
 import ServiceProgress from './ServiceProgress.jsx'
 import SlideCounter from './SlideCounter.jsx'
 
-const total = items.length
 const SWIPE_MIN = 8
 
 export default function Services() {
+  const { showcaseServices: items } = useSiteData()
+  const total = Math.max(items.length, 1)
   const [active, setActive] = useState(0)
   const [leavingIndex, setLeavingIndex] = useState(null)
   const [manual, setManual] = useState(false)

@@ -3,7 +3,7 @@ import Seo from '../components/Seo/Seo.jsx'
 import Button from '../components/Button/Button.jsx'
 import CTA from '../components/CTA/CTA.jsx'
 import NotFound from './NotFound.jsx'
-import { projects } from '../data/projects.js'
+import { useSiteData } from '../context/SiteDataContext.jsx'
 import './ProjectDetails.css'
 
 function Screenshot({ src, alt, kind }) {
@@ -14,6 +14,7 @@ function Screenshot({ src, alt, kind }) {
 
 export default function ProjectDetails() {
   const { slug } = useParams()
+  const { projects } = useSiteData()
   const project = projects.find((p) => p.slug === slug && p.showCaseStudy)
   if (!project) return <NotFound />
   const { title, category, tagline, challenge, approach, features, technologies, screenshots, liveUrl } = project

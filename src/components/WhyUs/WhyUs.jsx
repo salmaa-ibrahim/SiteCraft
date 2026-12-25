@@ -1,5 +1,6 @@
 import SectionTitle from '../SectionTitle/SectionTitle.jsx'
 import './WhyUs.css'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 
 const items = [
   {
@@ -77,6 +78,8 @@ function WhyCard({ item }) {
 }
 
 export default function WhyUs() {
+  const { features } = useSiteData()
+  const displayed = features.length ? features : items
   return (
     <section className="section why-us" aria-labelledby="why-us-title">
       <div className="container">
@@ -89,7 +92,7 @@ export default function WhyUs() {
 
           <div className="why-us-carousel" aria-label="Why work with SiteCraft">
             <div className="why-us-track">
-              {[...items, ...items].map((item, index) => (
+              {[...displayed, ...displayed].map((item, index) => (
                 <WhyCard item={item} key={`${item.number}-${index}`} />
               ))}
             </div>

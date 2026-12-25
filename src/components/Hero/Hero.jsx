@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import Button from '../Button/Button.jsx'
-import { siteContent } from '../../data/siteContent.js'
+import { useSiteData } from '../../context/SiteDataContext.jsx'
 import './Hero.css'
 
 // Mobile-only line breaks for the default headline (matches the approved mobile design):
@@ -9,7 +9,8 @@ const MOBILE_BREAKS_AFTER = [1, 3, 6]
 const DEFAULT_WORD_COUNT = 9
 
 export default function Hero() {
-  const { title, subtitle, cta } = siteContent.hero
+  const { content } = useSiteData()
+  const { title, subtitle, cta } = { ...{title:'We build websites that help your business to grow.',subtitle:'Modern. Fast. Reliable. Built for success.',cta:'Start Your Project'}, ...(content.hero||{}) }
 
   // Split the headline into words so each one can be revealed with its own delay.
   // The text stays real, selectable HTML inside a single <h1>.
