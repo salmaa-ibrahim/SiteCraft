@@ -8,7 +8,7 @@ export default function FeaturesAdmin() {
     fields={[
       {name:'number',label:'Number'},{name:'eyebrow',label:'Eyebrow'},
       {name:'title',label:'Title',required:true},{name:'description',label:'Description',type:'textarea'},
-      {name:'image',label:'Image URL'},{name:'imageAlt',label:'Image alt text'},
+      {name:'image',label:'Image',type:'image'},{name:'imageAlt',label:'Image alt text'},
       {name:'icon',label:'Icon'},{name:'order',label:'Order',type:'number'},
       {name:'published',label:'Published',type:'checkbox'}
     ]}

@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import Button from '../components/Button/Button.jsx'
+import ImageUploadField from './ImageUploadField.jsx'
 import './Dashboard.css'
 
 // Generic list + add/edit form used by Projects, Leads, Clients and Testimonials.
@@ -41,8 +42,9 @@ export default function CrudPage({ title, singular, collection, columns, fields,
         <form className="surface form-grid" onSubmit={submit}>
           {error && <p className="full login-error" role="alert">{error}</p>}
           {fields.map((f) => {
-            const cls = f.full || f.type === 'textarea' || f.type === 'list' ? 'full' : ''
+            const cls = f.full || f.type === 'textarea' || f.type === 'list' || f.type === 'image' ? 'full' : ''
             if (f.type === 'checkbox') return <label key={f.name} className="check"><input type="checkbox" checked={!!form[f.name]} onChange={(e) => set(f.name, e.target.checked)} />{f.label}</label>
+            if (f.type === 'image') return <div key={f.name} className={`image-field-wrap ${cls}`}><ImageUploadField label={f.label} value={form[f.name]} required={f.required} onChange={value => set(f.name, value)} /></div>
             return (
               <label key={f.name} className={cls}>{f.label}{f.type === 'list' && ' (comma separated)'}
                 {f.type === 'textarea' ? <textarea rows="4" value={form[f.name]} onChange={(e) => set(f.name, e.target.value)} />

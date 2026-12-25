@@ -9,7 +9,7 @@ export default function ServicesAdmin() {
       {name:'number',label:'Number'},{name:'slug',label:'URL slug'},
       {name:'title',label:'Title',required:true},{name:'icon',label:'Icon'},
       {name:'description',label:'Description',type:'textarea'},
-      {name:'backgroundImage',label:'Background image URL'},{name:'cardImage',label:'Card image URL'},
+      {name:'backgroundImage',label:'Background image',type:'image'},{name:'cardImage',label:'Card image',type:'image'},
       {name:'cardFocus',label:'Card image focus'},{name:'ctaLabel',label:'Button label'},
       {name:'ctaTo',label:'Button destination'},{name:'benefits',label:'Benefits',type:'list'},
       {name:'features',label:'Features',type:'list'},{name:'order',label:'Display order',type:'number'},

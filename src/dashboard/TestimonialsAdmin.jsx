@@ -7,7 +7,7 @@ export default function TestimonialsAdmin() {
     columns={[{key:'name',label:'Client'},{key:'company',label:'Company'},{key:'published',label:'Status',render:t=><span className="badge">{t.published?'Published':'Unpublished'}</span>}]}
     fields={[
       {name:'name',label:'Client name',type:'text',required:true},{name:'company',label:'Company'},
-      {name:'review',label:'Review',type:'textarea'},{name:'image',label:'Image URL'},
+      {name:'review',label:'Review',type:'textarea'},{name:'image',label:'Client image',type:'image'},
       {name:'order',label:'Display order',type:'number'},{name:'published',label:'Published',type:'checkbox'}
     ]}
   />

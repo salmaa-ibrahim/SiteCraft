@@ -45,3 +45,17 @@
 .media-item { padding: 0.75rem; display: grid; gap: 0.5rem; }
 .media-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; }
 .media-item span { font-size: 0.8rem; color: var(--text-secondary); overflow-wrap: anywhere; }
+
+/* Image picker fields used in dashboard forms */
+.image-field-wrap { min-width: 0; }
+.image-upload-field { display: flex; flex-direction: column; gap: .55rem; min-width: 0; }
+.image-upload-label { font-size: .92rem; font-weight: 600; }
+.image-upload-controls { display: flex; align-items: center; gap: .6rem; min-width: 0; }
+.image-upload-controls input[type="text"] { flex: 1; min-width: 0; }
+.image-upload-hint { color: var(--muted, #777); font-size: .78rem; }
+.image-upload-preview { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.image-upload-preview img { width: 112px; height: 76px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border, #ddd); }
+@media (max-width: 600px) {
+  .image-upload-controls { align-items: stretch; flex-direction: column; }
+  .image-upload-controls .small-btn { min-height: 42px; }
+}
