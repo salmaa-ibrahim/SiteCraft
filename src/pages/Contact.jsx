@@ -5,32 +5,28 @@ import SectionTitle from '../components/SectionTitle/SectionTitle.jsx'
 import Button from '../components/Button/Button.jsx'
 import { submitLead } from '../services/api.js'
 import { useSiteData } from '../context/SiteDataContext.jsx'
+import { siteContent } from '../data/siteContent.js'
 import './Contact.css'
 
 const needs = ['Business Website', 'E-commerce', 'Landing Page', 'Portfolio', 'Something else']
 const empty = { name: '', business: '', email: '', whatsapp: '', need: needs[0], message: '' }
 
+function normalizeWhatsAppNumber(value) {
+  const raw = String(value || '').trim()
+  if (!raw) return ''
+  const urlMatch = raw.match(/(?:wa\.me\/|phone=)([+\d]+)/i)
+  let digits = (urlMatch?.[1] || raw).replace(/\D/g, '')
+  if (!digits) return ''
+  if (digits.length === 11 && digits.startsWith('01')) digits = `2${digits}`
+  else if (digits.startsWith('00')) digits = digits.slice(2)
+  return digits.length >= 10 && digits.length <= 15 ? digits : ''
+}
+
 function getWhatsAppUrl(number, lead) {
-  const phone = String(number || '').replace(/\D/g, '')
-
-  if (!phone) return null
-
-  const normalizedPhone = phone.startsWith('0')
-    ? `20${phone.slice(1)}`
-    : phone.startsWith('20')
-      ? phone
-      : `20${phone}`
-
-  const message = `Hello SiteCraft!
-
-Name: ${lead.name}
-Business: ${lead.business || 'Not specified'}
-Email: ${lead.email}
-WhatsApp: ${lead.whatsapp || 'Not specified'}
-Project type: ${lead.need}
-Message: ${lead.message}`
-
-  return `https://wa.me/${normalizedPhone}?text=${encodeURIComponent(message)}`
+  const phone = normalizeWhatsAppNumber(number)
+  if (!phone) return ''
+  const message = `Hello SiteCraft!\n\nName: ${lead.name}\nBusiness: ${lead.business || 'Not specified'}\nEmail: ${lead.email}\nWhatsApp: ${lead.whatsapp || 'Not specified'}\nProject type: ${lead.need}\nMessage: ${lead.message}`
+  return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`
 }
 
 export default function Contact() {
@@ -39,22 +35,20 @@ export default function Contact() {
   const [submittedLead, setSubmittedLead] = useState(null)
   const formRef = useRef(null)
 
-  const { content } = useSiteData()
+  const { content, settings } = useSiteData()
 
-  const {
-    email,
-    phone,
-    instagram,
-    whatsapp,
-    linkedin
-  } = {
-    email: '',
-    phone: '',
-    instagram: 'https://instagram.com/sitecraft.eg',
-    whatsapp: '',
-    linkedin: '',
-    ...(content.footer || {})
-  }
+  const email = settings.contact?.email || content.footer?.email || ''
+  const phone = settings.contact?.phone || content.footer?.phone || ''
+  const instagram = settings.social?.instagram || content.footer?.instagram || 'https://instagram.com/sitecraft.eg'
+  // The primary WhatsApp destination is Dashboard > Settings > Social links.
+  // Older saved locations remain as compatibility fallbacks for existing sites.
+  const whatsapp = [
+    settings.social?.whatsapp,
+    settings.contact?.whatsapp,
+    content.footer?.whatsapp,
+    siteContent.footer?.whatsapp,
+  ].map(normalizeWhatsAppNumber).find(Boolean) || ''
+  const linkedin = settings.social?.linkedin || content.footer?.linkedin || '' 
 
   const update = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value })
@@ -74,56 +68,34 @@ export default function Contact() {
       setForm(empty)
       setStatus('sent')
     } catch (error) {
-  console.error('WhatsApp submission error:', error)
+  console.error('Project request submission error:', error)
   setStatus('error')
 }
   }
-
- async function handleWhatsApp() {
-  console.log('WhatsApp button clicked')
+  function handleWhatsApp() {
     if (!formRef.current.reportValidity()) return
-
     const lead = { ...form, interest: form.need }
     const url = getWhatsAppUrl(whatsapp, lead)
-
     if (!url) {
-      setStatus('error')
+      setStatus('whatsapp-error')
       return
     }
-
-    const newWindow = window.open('about:blank', '_blank')
-
-    setStatus('sending')
-
-    try {
-      await submitLead(lead)
-
-      setForm(empty)
-      setStatus('idle')
-
-      if (newWindow) {
-        newWindow.location.href = url
-      } else {
-        window.location.href = url
-      }
-    } catch {
-      if (newWindow) newWindow.close()
-      setStatus('error')
-    }
+    // Direct contact must never depend on the leads API/database.
+    window.open(url, '_blank', 'noopener,noreferrer')
   }
 
- function openSubmittedWhatsApp() {
+  function openSubmittedWhatsApp() {
   if (!submittedLead) return
 
   const url = getWhatsAppUrl(whatsapp, submittedLead)
 
   if (!url) {
     console.error('SiteCraft WhatsApp number is missing or invalid.')
-    alert('WhatsApp number is missing. Please check the Footer settings.')
+    alert('WhatsApp number is missing or invalid. Add it in Dashboard > Settings > Social links.')
     return
   }
 
-  window.location.href = url
+  window.open(url, '_blank', 'noopener,noreferrer')
 }
 
   return (
@@ -179,7 +151,12 @@ export default function Contact() {
 
             {status === 'error' && (
               <p className="form-status error" role="alert">
-                Something went wrong. Please try again.
+                We couldn’t submit your project request. Please try again.
+              </p>
+            )}
+            {status === 'whatsapp-error' && (
+              <p className="form-status error" role="alert">
+                WhatsApp number is missing or invalid. Please check Dashboard → Settings → Social links.
               </p>
             )}
           </div>
@@ -192,7 +169,11 @@ export default function Contact() {
           {phone && <p>Phone: {phone}</p>}
 
           <ul>
-            {[['Instagram', instagram], ['WhatsApp', whatsapp], ['LinkedIn', linkedin]]
+            {[
+              ['Instagram', instagram],
+              ['WhatsApp', whatsapp ? `https://wa.me/${whatsapp}` : ''],
+              ['LinkedIn', linkedin],
+            ]
               .filter(([, u]) => u)
               .map(([l, u]) => (
                 <li key={l}>

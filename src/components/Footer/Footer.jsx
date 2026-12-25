@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import Logo from '../Logo/Logo.jsx'
 import { useSiteData } from '../../context/SiteDataContext.jsx'
+import { firstValidWhatsAppNumber, getWhatsAppHref, normalizeSocialUrl } from '../../utils/contactLinks.js'
 import './Footer.css'
 
 const links = [['Home', '/'], ['Services', '/services'], ['Work', '/work'], ['About', '/about'], ['Contact', '/contact']]
@@ -12,9 +13,18 @@ const services = [
 ]
 
 export default function Footer() {
-  const { content } = useSiteData()
+  const { content, settings } = useSiteData()
   const { instagram, whatsapp, linkedin, email } = { ...{instagram:'https://instagram.com/sitecraft.eg',whatsapp:'',linkedin:'',email:''}, ...(content.footer||{}) }
-  const social = [['Instagram', instagram], ['WhatsApp', whatsapp], ['LinkedIn', linkedin]].filter(([, url]) => url)
+  const instagramUrl = normalizeSocialUrl(settings?.social?.instagram || instagram, 'instagram')
+  const whatsappNumber = firstValidWhatsAppNumber(
+    settings?.social?.whatsapp, whatsapp, settings?.contact?.whatsapp,
+    settings?.contact?.phone, content.footer?.phone
+  )
+  const whatsappUrl = getWhatsAppHref(whatsappNumber)
+  const linkedinUrl = normalizeSocialUrl(settings?.social?.linkedin || linkedin, 'linkedin')
+  const emailAddress = settings?.contact?.email || email
+  const phoneNumber = settings?.contact?.phone || content.footer?.phone
+  const social = [['Instagram', instagramUrl], ['WhatsApp', whatsappUrl], ['LinkedIn', linkedinUrl]].filter(([, url]) => url)
 
   return (
     <footer className="footer">
@@ -38,7 +48,8 @@ export default function Footer() {
         <div className="footer-column footer-social">
           <h3>Connect</h3>
           {social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}<span aria-hidden="true">↗</span></a>)}
-          {email && <a href={`mailto:${email}`}>{email}</a>}
+          {emailAddress && <a href={`mailto:${emailAddress}`}>{emailAddress}</a>}
+          {phoneNumber && <a href={`tel:${String(phoneNumber).replace(/[^+\d]/g, '')}`}>{phoneNumber}</a>}
         </div>
       </div>
 
