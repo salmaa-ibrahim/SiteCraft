@@ -20,7 +20,7 @@ export default function Footer() {
     settings?.social?.whatsapp, whatsapp, settings?.contact?.whatsapp,
     settings?.contact?.phone, content.footer?.phone
   )
-  const whatsappUrl = getWhatsAppHref(whatsappNumber)
+  const whatsappUrl = getWhatsAppHref(whatsappNumber,'Hello Sitecraft, I need to contact with you')
   const linkedinUrl = normalizeSocialUrl(settings?.social?.linkedin || linkedin, 'linkedin')
   const emailAddress = settings?.contact?.email || email
   const phoneNumber = settings?.contact?.phone || content.footer?.phone

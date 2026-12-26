@@ -5,5 +5,5 @@ export const siteContent = {
     hero: { title: 'We build websites that help your business to grow.', subtitle: 'Modern. Fast. Reliable. Built for success.', cta: 'Start Your Project' },
   about: { title: 'A studio for purposeful websites.', description: 'SiteCraft is a web design and development studio focused on creating modern, responsive, and purposeful websites for businesses and brands.' },
   cta: { title: 'Let’s build your website.', description: 'Have an idea? Let’s turn it into something real.', button: 'Start Your Project →' },
-  footer: { email: '', phone: '01141341192', instagram: 'https://www.instagram.com/sitecraft.eg/', whatsapp: '01141341192', linkedin: '' },
+  footer: { email: '', phone: '', instagram: 'https://www.instagram.com/sitecraft.eg/', whatsapp: '01141341192', linkedin: '' },
 }

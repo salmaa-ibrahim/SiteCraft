@@ -1,7 +1,7 @@
 import SectionTitle from '../SectionTitle/SectionTitle.jsx'
 import './Tech.css'
 
-const tech = ['React', 'JavaScript', 'HTML5', 'CSS3', 'Vite', 'GitHub', 'Vercel']
+const tech = ['React', 'CSS3', 'HTML5',  'JavaScript','Vite', 'GitHub', 'Vercel', 'supabase', 'Neon', 'Domain']
 
 export default function Tech() {
   return (
