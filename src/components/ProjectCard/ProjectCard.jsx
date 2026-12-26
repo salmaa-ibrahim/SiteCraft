@@ -29,7 +29,18 @@ export default function ProjectCard({ project }) {
             <span>{title}</span>
           </div>
         )}
-        {target && open(<ArrowUpRight />, { className: 'project-card__open', 'aria-hidden': 'true', tabIndex: -1 })}
+        {liveUrl && (
+          <a
+            href={liveUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="project-card__open"
+            aria-label={`Open ${title} live website in a new tab`}
+            title="Visit live website"
+          >
+            <ArrowUpRight />
+          </a>
+        )}
       </div>
 
       <div className="project-card__body">
