@@ -6,6 +6,14 @@ const sql = neon(process.env.DATABASE_URL || "");
 const COOKIE = "sitecraft_admin";
 const DAY = 60 * 60 * 24;
 
+// Keep external project URLs absolute so browsers never treat them as local routes.
+function normalizeExternalUrl(value) {
+  const url = String(value || "").trim();
+  if (!url) return "";
+  if (/^https?:\/\//i.test(url)) return url;
+  return `https://${url.replace(/^\/+/, "")}`;
+}
+
 const resources = {
   projects: {
     table: "projects",
@@ -39,7 +47,7 @@ const resources = {
       ...r,
       screenshotDesktop: r.screenshot_desktop,
       screenshotMobile: r.screenshot_mobile,
-      liveUrl: r.live_url,
+      liveUrl: normalizeExternalUrl(r.live_url),
       githubUrl: r.github_url,
       showOnHomepage: r.show_on_homepage,
       showCaseStudy: r.show_case_study,
@@ -230,7 +238,7 @@ function projectInput(input) {
     screenshot_mobile: input.screenshot_mobile || input.screenshotMobile || "",
     technologies: Array.isArray(input.technologies) ? input.technologies : [],
     tags: Array.isArray(input.tags) ? input.tags : [],
-    live_url: input.live_url || input.liveUrl || "",
+    live_url: normalizeExternalUrl(input.live_url || input.liveUrl),
     github_url: input.github_url || input.githubUrl || "",
     challenge: input.challenge || "",
     approach: input.approach || "",
@@ -455,7 +463,7 @@ function mapProject(r) {
       desktop: r.screenshotDesktop || "",
       mobile: r.screenshotMobile || "",
     },
-    liveUrl: r.liveUrl || "",
+    liveUrl: normalizeExternalUrl(r.liveUrl || r.live_url),
     githubUrl: r.githubUrl || "",
     showCaseStudy: !!r.showCaseStudy,
     showOnHomepage: !!r.showOnHomepage,
