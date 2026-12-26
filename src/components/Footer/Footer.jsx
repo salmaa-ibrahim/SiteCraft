@@ -49,7 +49,7 @@ export default function Footer() {
           <h3>Connect</h3>
           {social.map(([label, url]) => <a key={label} href={url} target="_blank" rel="noreferrer">{label}<span aria-hidden="true">↗</span></a>)}
           {emailAddress && <a href={`mailto:${emailAddress}`}>{emailAddress}</a>}
-          {phoneNumber && <a href={`tel:${String(phoneNumber).replace(/[^+\d]/g, '')}`}>{phoneNumber}</a>}
+          {/* {phoneNumber && <a href={`tel:${String(phoneNumber).replace(/[^+\d]/g, '')}`}>{phoneNumber}</a>} */}
         </div>
       </div>
 
