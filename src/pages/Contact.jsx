@@ -166,7 +166,7 @@ export default function Contact() {
           <h2>Get in touch</h2>
 
           {email && <p>Email: <a href={`mailto:${email}`}>{email}</a></p>}
-          {phone && <p>Phone: {phone}</p>}
+          {/* {phone && <p>Phone: {phone}</p>} */}
 
           <ul>
             {[
